@@ -5,7 +5,7 @@ The PHP runtime stores records in `data/store.json`; the MySQL schema in `databa
 ## Deploy
 
 1. Create a Render Web Service from the GitHub repository and select **Docker** as the runtime. Keep the Dockerfile path set to `./Dockerfile`.
-2. The image defaults to `APP_ENV=demo`, so no admin environment variables are required for the shared demo setup. The first startup seeds the demo accounts with the password `password`.
+2. The image defaults to `APP_ENV=demo`, so no admin environment variables are required for the shared demo setup. The first startup seeds the demo accounts and fictional farm records with the password `password`.
 3. Set the health check path to `/health.php`.
 4. Deploy the service and open its `onrender.com` URL.
 

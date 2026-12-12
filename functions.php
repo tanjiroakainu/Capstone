@@ -2,6 +2,7 @@
 declare(strict_types=1);
 
 require_once __DIR__ . '/config.php';
+require_once __DIR__ . '/includes/demo-accounts.php';
 
 function load_data(): array
 {
@@ -69,22 +70,6 @@ function role_label(string $role): string
         'wingband_maintenance' => 'Wingband Installer / Maintenance',
         'guest' => 'Guest',
     ][$role] ?? 'Unknown role';
-}
-
-function demo_login_accounts(): array
-{
-    return [
-        ['username' => 'admin', 'role' => 'admin'],
-        ['username' => 'employee', 'role' => 'employee_manager'],
-        ['username' => 'caretaker', 'role' => 'caretaker'],
-        ['username' => 'vet', 'role' => 'veterinarian'],
-        ['username' => 'hatchery', 'role' => 'hatchery_technician'],
-        ['username' => 'inventory', 'role' => 'inventory_feed_clerk'],
-        ['username' => 'support', 'role' => 'customer_support'],
-        ['username' => 'banding', 'role' => 'wingband_maintenance'],
-        ['username' => 'staff', 'role' => 'staff'],
-        ['username' => 'guest', 'role' => 'guest'],
-    ];
 }
 
 function role_can_write_module(string $role, string $module): bool

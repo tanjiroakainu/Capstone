@@ -7,29 +7,47 @@ if ($targetPath === '') {
     exit(1);
 }
 
-$name = trim((string) getenv('ADMIN_NAME'));
-$username = trim((string) getenv('ADMIN_USERNAME'));
-$email = trim((string) getenv('ADMIN_EMAIL'));
-$password = (string) getenv('ADMIN_PASSWORD');
+require_once dirname(__DIR__) . '/includes/demo-accounts.php';
 
-if ($name === '' || $username === '' || $email === '' || strlen($password) < 12) {
-    fwrite(STDERR, "Set ADMIN_NAME, ADMIN_USERNAME, ADMIN_EMAIL, and an ADMIN_PASSWORD of at least 12 characters before first startup.\n");
-    exit(1);
-}
-if (filter_var($email, FILTER_VALIDATE_EMAIL) === false) {
-    fwrite(STDERR, "ADMIN_EMAIL must be a valid email address.\n");
-    exit(1);
-}
+$users = [];
+if (strtolower(trim((string) getenv('APP_ENV'))) === 'demo') {
+    foreach (demo_login_accounts() as $index => $account) {
+        $users[] = [
+            'id' => sprintf('USR-%03d', $index + 1),
+            'name' => $account['name'],
+            'username' => $account['username'],
+            'email' => $account['username'] . '@demo.invalid',
+            'role' => $account['role'],
+            'password_hash' => password_hash('password', PASSWORD_DEFAULT),
+        ];
+    }
+} else {
+    $name = trim((string) getenv('ADMIN_NAME'));
+    $username = trim((string) getenv('ADMIN_USERNAME'));
+    $email = trim((string) getenv('ADMIN_EMAIL'));
+    $password = (string) getenv('ADMIN_PASSWORD');
 
-$data = [
-    'users' => [[
+    if ($name === '' || $username === '' || $email === '' || strlen($password) < 12) {
+        fwrite(STDERR, "Set ADMIN_NAME, ADMIN_USERNAME, ADMIN_EMAIL, and an ADMIN_PASSWORD of at least 12 characters before first startup.\n");
+        exit(1);
+    }
+    if (filter_var($email, FILTER_VALIDATE_EMAIL) === false) {
+        fwrite(STDERR, "ADMIN_EMAIL must be a valid email address.\n");
+        exit(1);
+    }
+
+    $users[] = [
         'id' => 'USR-001',
         'name' => $name,
         'username' => $username,
         'email' => $email,
         'role' => 'admin',
         'password_hash' => password_hash($password, PASSWORD_DEFAULT),
-    ]],
+    ];
+}
+
+$data = [
+    'users' => $users,
     'chickens' => [],
     'breeding' => [],
     'hatches' => [],

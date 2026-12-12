@@ -2,5 +2,7 @@
 .vscode
 database/
 data/
+.env
+.env.*
 *.log
 Thumbs.db
